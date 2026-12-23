@@ -1,0 +1,168 @@
+/* Read from the saddle, about 1.5 m away: few things, very large.
+   Bahnschrift is the DIN road sign face that ships with Windows 10. */
+.ride {
+    --ground: #14282B;
+    --raised: #1F3A3E;
+    --line: #37565A;
+    --ink: #F3F6EE;
+    --muted: #A9BFBE;
+    --target: #F5C84B;
+    --power: #3F92D4;
+    --heart: #EE6A55;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: calc(100vh - var(--dock-height, 100px));
+    padding: 16px 32px 0;
+    overflow: hidden;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 18px/1.3 Bahnschrift, 'DIN Alternate', Roboto, 'Segoe UI', sans-serif;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+.ride *, .ride *::before { box-sizing: border-box; }
+.ride [hidden] { display: none !important; }
+.ride b { font-weight: 600; }
+.ride small { margin-left: .3em; font-weight: 400; font-size: max(.35em, 14px); color: var(--muted); }
+.ride button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--raised);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+.ride button:hover { background: var(--line); }
+.ride button:focus-visible { outline: 3px solid var(--target); outline-offset: 2px; }
+.ride .ride-primary { background: var(--target); color: var(--ground); font-size: 24px; padding: 16px 32px; }
+.ride .ride-primary:hover { background: #FFDD7A; }
+
+body.ride-on #home-page-wrapper { display: none; }
+
+/* Classic view: only the switcher stays, on top of the original page */
+.ride[data-view="classic"] { height: auto; padding: 8px 16px; }
+.ride[data-view="classic"] > :not(.ride-top):not(.ride-message),
+.ride[data-view="classic"] .ride-devices { display: none; }
+
+.ride-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.ride-views, .ride-devices, .chart-range { display: flex; flex-wrap: wrap; gap: 4px; }
+.ride-views button, .chart-range button { background: none; color: var(--muted); }
+.ride [aria-pressed="true"] { background: var(--raised); color: var(--ink); }
+.ride-devices em { font-style: normal; color: var(--muted); }
+.ride-devices [data-state="on"] em { color: #7CC66B; }
+.ride-devices [data-state="lost"] { background: var(--heart); color: var(--ground); }
+.ride-devices [data-state="lost"] em { color: var(--ground); }
+.ride-message { margin: 0; padding: 10px 16px; border-left: 4px solid var(--target); background: var(--raised); }
+
+.ride main { flex: 1; min-height: 0; display: flex; }
+.ride section { display: none; flex: 1; min-width: 0; min-height: 0; }
+.ride-next { font-size: 28px; color: var(--muted); }
+
+/* Numbers */
+.number { display: flex; flex-direction: column; }
+.number-label { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+.number-value { line-height: 1.1; white-space: nowrap; }
+.stepper { display: inline-flex; gap: 4px; }
+.stepper button { min-width: 44px; padding: 4px 12px; }
+
+/* The beam: the target is the fixed notch, the marker is you */
+.beam { position: relative; height: 28px; margin: 8px 0; border-radius: 4px; background: var(--raised); }
+.beam-zone { position: absolute; inset: 0 37.5%; border-inline: 3px solid var(--target); background: var(--line); }
+.beam-marker {
+    position: absolute; top: -6px; bottom: -6px; width: 14px; margin-left: -7px;
+    border-radius: 3px; background: var(--ink); transition: left .3s linear;
+}
+.beam-marker[data-state="none"] { opacity: 0; }
+
+/* Focus */
+.ride[data-view="focus"] .view-focus {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
+    column-gap: 6vw; align-items: center;
+}
+.focus-power { display: flex; align-items: baseline; gap: 16px; font-size: min(26vw, 42vh); line-height: .85; letter-spacing: -.03em; }
+.focus-power small { font-size: .2em; letter-spacing: 0; }
+.focus-target { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: min(3.4vw, 40px); min-height: 1.4em; }
+.focus-target b { color: var(--target); }
+.focus-target .stepper { font-size: 24px; }
+.focus-state { margin-left: auto; }
+.focus-side { display: flex; flex-direction: column; gap: 2vh; }
+.focus-side .number-value { font-size: min(8vw, 12vh); }
+.focus-side .number-value small { font-size: 20px; }
+.focus-side .number-label { font-size: 20px; }
+
+/* Data */
+.ride[data-view="data"] .view-data {
+    display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr); gap: 20px 40px;
+}
+.numbers { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px 24px; }
+.numbers .number { justify-content: space-between; }
+.numbers .number-value { font-size: 44px; }
+.numbers .stepper button { min-width: 32px; padding: 0 8px; }
+.data-charts { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.chart { flex: 1; display: flex; flex-direction: column; min-height: 0; margin: 0; }
+.chart figcaption { color: var(--muted); }
+.chart-plot { position: relative; flex: 1; min-height: 36px; border-bottom: 1px solid var(--line); }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart path { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.chart .chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart[data-chart="power"] .chart-line { stroke: var(--power); }
+.chart[data-chart="heart_rate"] .chart-line { stroke: var(--heart); }
+.chart-max, .chart-min { position: absolute; left: 0; font-size: 14px; color: var(--muted); background: var(--ground); padding-right: 6px; }
+.chart-max { top: 0; } .chart-min { bottom: 0; }
+.chart-hair { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--muted); pointer-events: none; }
+.chart-tip { position: absolute; top: 0; padding: 4px 8px; border-radius: 4px; background: var(--ink); color: var(--ground); font-size: 15px; white-space: nowrap; pointer-events: none; }
+.data-tables { overflow-y: auto; min-height: 0; }
+.data-tables h2 { margin: 0 0 8px; font-size: 18px; color: var(--muted); }
+.zones { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin-bottom: 20px; font-size: 15px; }
+.zones i { display: block; height: 12px; border-radius: 0 4px 4px 0; }
+.data-tables table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.data-tables th { font-weight: 400; color: var(--muted); }
+.data-tables th, .data-tables td { padding: 4px 0; text-align: right; }
+.data-tables th:first-child, .data-tables td:first-child { text-align: left; }
+
+/* Overlay page */
+.ride[data-view="overlay"] .view-overlay { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; font-size: 24px; }
+.view-overlay p { max-width: 34em; margin: 0; }
+
+/* Workout profile, zones low to high */
+.profile { position: relative; flex: none; height: 16vh; margin: 0 -32px; }
+.profile svg { display: block; width: 100%; height: 100%; }
+.profile-cursor { position: absolute; inset: 0 auto 0 0; width: 0; border-right: 3px solid var(--ink); background: rgb(20 40 43 / .65); }
+.z1 { fill: #7F9496; background: #7F9496; } .z2 { fill: #5AA9E6; background: #5AA9E6; }
+.z3 { fill: #3FB8A8; background: #3FB8A8; } .z4 { fill: #7CC66B; background: #7CC66B; }
+.z5 { fill: #F5C84B; background: #F5C84B; } .z6 { fill: #F58B4C; background: #F58B4C; }
+.z7 { fill: #EF5B5B; background: #EF5B5B; }
+
+/* The floating window */
+.ride.ride-overlay { margin: 0; height: 100vh; padding: 8px 12px 0; gap: 6px; user-select: none; }
+.ride-overlay .bar { flex: 1; display: flex; align-items: center; gap: 20px; min-height: 0; }
+.ride-overlay .bar-power { font-size: 60px; line-height: 1; min-width: 2.4em; white-space: nowrap; }
+.ride-overlay .bar-power small { font-size: 18px; }
+.ride-overlay .bar-target { flex: 1; min-width: 0; white-space: nowrap; }
+.ride-overlay .bar-target b { color: var(--target); font-size: 22px; }
+.ride-overlay .stepper { margin-left: 8px; }
+.ride-overlay .stepper button { min-width: 30px; padding: 0 8px; }
+.ride-overlay .beam { height: 12px; }
+.ride-overlay .beam-marker { top: -4px; bottom: -4px; width: 8px; margin-left: -4px; }
+.ride-overlay .number-label { font-size: 13px; white-space: nowrap; }
+.ride-overlay .number-value { font-size: 30px; }
+.ride-overlay .profile { height: 18px; margin: 0 -12px; }
+
+/* Room for the dots on capital umlauts */
+#workout-name { line-height: 1.8; }
+
+/* Services this fork does not use: accounts on auuki.com, Strava, TrainingPeaks */
+#link--settings-profile, .activity--action[action^=":strava"],
+.planned--actions [action^=":trainingPeaks"] { display: none; }
+
+@media (max-width: 900px) {
+    .ride { padding: 12px 16px 0; height: auto; min-height: calc(100vh - var(--dock-height, 100px)); }
+    .ride[data-view="focus"] .view-focus, .ride[data-view="data"] .view-data { display: block; }
+    .focus-side { flex-direction: row; flex-wrap: wrap; gap: 16px 32px; }
+    .chart-plot { min-height: 120px; }
+    .profile { margin: 0 -16px; }
+}
+@media (prefers-reduced-motion: reduce) { .beam-marker { transition: none; } }

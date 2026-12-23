@@ -6,6 +6,7 @@ import strava from './strava.js';
 import intervals from './intervals.js';
 import trainingPeaks from './training-peaks.js';
 import auth from './auth.js';
+import { Uploader } from './helper.js';
 
 function API() {
     const router = Router();
@@ -20,7 +21,9 @@ function API() {
     return Object.freeze({
         auth,
         strava,
-        intervals,
+        intervals: {...intervals, ...Uploader('intervals')},
+        garmin: Uploader('garmin'),
+        local: Uploader('local'),
         trainingPeaks,
         start,
         stop,

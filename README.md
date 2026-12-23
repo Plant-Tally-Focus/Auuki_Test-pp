@@ -1,3 +1,28 @@
+# This fork: ride screen, intervals.icu and Garmin from your own PC
+
+For Windows 10 or 11 with Chrome or Edge.
+
+1. Install [Python 3.12 or newer](https://www.python.org/downloads/).
+2. Run `setup.bat` once. It asks for your intervals.icu API key and your Garmin login.
+   Both stay in `.auuki-local` in your user folder. The Garmin password is not saved.
+3. Run `start.bat` to ride. Keep its window open.
+
+| Key | |
+|---|---|
+| 1 2 3 4 | Focus, Data, Overlay, Classic (the original Auuki screen) |
+| Space | Start and pause |
+| Up, Down | Raise and lower the target |
+| L | Next interval |
+
+Today's intervals.icu ride is loaded at start. When you stop, the ride is kept as a FIT file in
+`AuukiRides` in your user folder and uploaded. Rides under a minute are not uploaded.
+`http://localhost:8765/?sim` runs the app with a simulated trainer.
+
+The Garmin upload uses an unofficial library. If it breaks, run `setup.bat` again to update it,
+or import the FIT file by hand at connect.garmin.com.
+
+---
+
 <img alt="Auuki Indoor Cyling app for Structured Training" src="https://github.com/user-attachments/assets/292a3216-2f52-4994-9b15-614446e41912" />
 
 # Auuki

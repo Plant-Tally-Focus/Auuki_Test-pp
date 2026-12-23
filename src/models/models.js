@@ -578,7 +578,7 @@ class Activity extends Model {
             timestamp: Date.now(),
             name,
             duration: db.elapsed ?? 0,
-            status: {strava: 'none', intervals: 'none', trainingPeaks: 'none'},
+            status: {strava: 'none', intervals: 'none', trainingPeaks: 'none', garmin: 'none'},
         };
         const record = {
             id,
@@ -606,6 +606,8 @@ class Activity extends Model {
 
         if(service === 'strava' ||
            service === 'intervals' ||
+           service === 'garmin' ||
+           service === 'local' ||
            service === 'trainingPeaks') {
 
             const res = await this.api[service].uploadWorkout(record);
@@ -614,8 +616,9 @@ class Activity extends Model {
             await idb.put('activity', record);
 
             xf.dispatch(`action:activity:${id}`, `:${service}:upload${res}`);
+            return equals(res, ':success');
         }
-        return;
+        return false;
     }
     async download(id) {
         const self = this;
@@ -822,10 +825,6 @@ class Workouts extends Model {
     }
 }
 
-function yesterdayOrOlder(timestamp) {
-    return new Date().getDate() - new Date(timestamp).getDate() > 0;
-}
-
 // TODO:
 // - standardize the methods
 class Planned {
@@ -871,14 +870,7 @@ class Planned {
 
         this.data = this.storage.restore();
 
-        if(yesterdayOrOlder(this.data.modified.intervals)) {
-            console.log(`:planned :outdated :calling :wod 'intervals'`);
-            this.getAthlete('intervals');
-            this.wod('intervals');
-            return;
-        }
-
-        console.log(`:planned :up-to-date`);
+        // ride/ride-view.js refreshes the list on every start
         xf.dispatch(`action:planned`, ':data');
     }
     backup() {
@@ -1116,7 +1108,7 @@ function Session(args = {}) {
 
         db.lap.push(record);
 
-        if(equals(db.elapsed % 60, 0)) {
+        if(equals(db.elapsed % 15, 0)) {
             // models.session.backup(db);
             backup(db);
             console.log(`backing up of ${db.records.length} records ...`);

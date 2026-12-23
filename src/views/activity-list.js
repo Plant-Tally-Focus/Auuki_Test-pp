@@ -61,6 +61,7 @@ class ActivityList extends HTMLElement {
         const id = escapeHtml(this.id(data));
         const name = escapeHtml(this.name(data));
         const intervalsStatus = escapeHtml(status.intervals ?? 'none');
+        const garminStatus = escapeHtml(status.garmin ?? 'none');
         const stravaStatus = escapeHtml(status.strava ?? 'none');
         const trainingPeaksStatus = escapeHtml(status.trainingPeaks ?? 'none');
 
@@ -105,6 +106,14 @@ class ActivityList extends HTMLElement {
                                             <use href="#icon--intervals" />
                                         </svg>
                                         <div class="connection-icon-switch--indicator ${intervalsStatus} intervals"></div>
+                                    </view-action>
+
+                                    <view-action
+                                        class="activity--action action--garmin"
+                                        action=":garmin:upload"
+                                        topic=":activity:${id}">
+                                        <span>Garmin</span>
+                                        <div class="connection-icon-switch--indicator ${garminStatus} garmin"></div>
                                     </view-action>
 
                                     <view-action
@@ -170,6 +179,7 @@ class ActivityItem extends HTMLElement {
         this.$indicatorStrava = this.querySelector(`.connection-icon-switch--indicator.strava`);
         this.$indicatorIntervals = this.querySelector(`.connection-icon-switch--indicator.intervals`);
 
+        this.$indicatorGarmin = this.querySelector(`.connection-icon-switch--indicator.garmin`);
         this.$indicatorTP = this.querySelector(`.connection-icon-switch--indicator.tp`);
         this.id = this.dataset.id;
 
@@ -210,6 +220,11 @@ class ActivityItem extends HTMLElement {
             this.onLoading(this.$indicatorIntervals);
             return;
         }
+        if(action === ':garmin:upload') {
+            models.activity.upload('garmin', this.id);
+            this.onLoading(this.$indicatorGarmin);
+            return;
+        }
         if(action === ':trainingPeaks:upload') {
             models.activity.upload('trainingPeaks', this.id);
             this.onLoading(this.$indicatorTP);
@@ -227,6 +242,12 @@ class ActivityItem extends HTMLElement {
         }
         if(action === ':intervals:upload:fail') {
             this.onFail(this.$indicatorIntervals);
+        }
+        if(action === ':garmin:upload:success') {
+            this.onSuccess(this.$indicatorGarmin);
+        }
+        if(action === ':garmin:upload:fail') {
+            this.onFail(this.$indicatorGarmin);
         }
         if(action === ':trainingPeaks:upload:success') {
             this.onSuccess(this.$indicatorTP);
