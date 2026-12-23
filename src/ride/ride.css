@@ -166,3 +166,12 @@ body.ride-on #home-page-wrapper { display: none; }
     .profile { margin: 0 -16px; }
 }
 @media (prefers-reduced-motion: reduce) { .beam-marker { transition: none; } }
+@media (min-width: 901px) and (max-height: 800px) {
+    .ride { gap: 8px; padding-top: 8px; }
+    .ride > .profile { height: 12vh; }
+    .focus-power { font-size: 26vh; }
+    .focus-target { font-size: 28px; }
+    .focus-side { gap: 0; }
+    .focus-side .number-value { font-size: 9vh; }
+    .ride-next { font-size: 20px; }
+}
