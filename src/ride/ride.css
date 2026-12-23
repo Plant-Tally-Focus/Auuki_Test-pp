@@ -82,14 +82,14 @@ body.ride-on #home-page-wrapper { display: none; }
     display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
     column-gap: 6vw; align-items: center;
 }
-.focus-power { display: flex; align-items: baseline; gap: 16px; font-size: min(26vw, 42vh); line-height: .85; letter-spacing: -.03em; }
+.focus-power { display: flex; align-items: baseline; gap: 16px; font-size: min(26vw, 34vh); line-height: .85; letter-spacing: -.03em; }
 .focus-power small { font-size: .2em; letter-spacing: 0; }
 .focus-target { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: min(3.4vw, 40px); min-height: 1.4em; }
 .focus-target b { color: var(--target); }
 .focus-target .stepper { font-size: 24px; }
 .focus-state { margin-left: auto; }
 .focus-side { display: flex; flex-direction: column; gap: 2vh; }
-.focus-side .number-value { font-size: min(8vw, 12vh); }
+.focus-side .number-value { font-size: min(8vw, 11vh); }
 .focus-side .number-value small { font-size: 20px; }
 .focus-side .number-label { font-size: 20px; }
 
