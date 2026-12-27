@@ -223,8 +223,8 @@ input, svg, a,
 
 /* Variables */
 :root {
-    --ssb-font-family: 'Roboto', sans-serif;
-    --ssr-font-family: 'Roboto', sans-serif;
+    --ssb-font-family: 'Segoe UI', Roboto, sans-serif;
+    --ssr-font-family: 'Segoe UI', Roboto, sans-serif;
 }
 
 body {
